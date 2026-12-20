@@ -1,4 +1,4 @@
-FROM ubuntu:latest
+FROM python:slim
 LABEL authors="theen"
 
-ENTRYPOINT ["top", "-b"]
+CMD ["python", "directory_service.py"]

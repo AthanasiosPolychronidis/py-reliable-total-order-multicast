@@ -1,16 +1,29 @@
-# This is a sample Python script.
+from src.directory_service import create_directory_service
 
-# Press Ctrl+F5 to execute it or replace it with your code.
-# Press Double Shift to search everywhere for classes, files, tool windows, actions, and settings.
+def main():
+    while True:
+        print(
+            "\nWhat would you like to create?\n"
+            "  User Node (Enter 1)\n"
+            "  Directory Service (Enter 2)\n"
+            "  Exit (Enter 0)"
+        )
+        choice = input("> ").strip()
 
+        if choice == "1":
+            print("User Node created")
+            # User logic will go here later...
+            break
+        elif choice == "2":
+            print("Directory Service created")
+            create_directory_service()
+            break
+        elif choice == "0":
+            print("Exiting program")
+            break
+        else:
+            print("Invalid choice, please try again.")
 
-def print_hi(name):
-    # Use a breakpoint in the code line below to debug your script.
-    print(f'Hi, {name}')  # Press F9 to toggle the breakpoint.
-
-
-# Press the green button in the gutter to run the script.
 if __name__ == '__main__':
-    print_hi('PyCharm')
+    main()
 
-# See PyCharm help at https://www.jetbrains.com/help/pycharm/
