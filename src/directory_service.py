@@ -126,7 +126,13 @@ def handle_client(conn, addr):
                     handle_leave(conn, group_name, node_id)
                     return
     finally:
+        if group_name and node_id:
+            with lock:
+                still_in = node_id in groups.get(group_name, {})
+            if still_in:
+                handle_leave(conn, group_name, node_id)
         conn.close()
+
 
 
 def create_directory_service():
