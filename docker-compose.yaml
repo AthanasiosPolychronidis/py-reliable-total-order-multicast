@@ -1,2 +1,8 @@
 services:
-  
+  app:
+    build: .
+    stdin_open: true
+    tty: true
+    environment:
+      DIR_HOST: app
+      DIR_PORT: "3000"

@@ -2,9 +2,13 @@ import json
 import queue
 import socket
 import threading
+import os
+from dotenv import load_dotenv
 
-DIR_HOST = "127.0.0.1"
-DIR_PORT = 3000
+load_dotenv()
+
+DIR_HOST = os.getenv("DIR_HOST", "127.0.0.1")
+DIR_PORT = int(os.getenv("DIR_PORT", "3000"))
 
 
 class GroupComm:
@@ -13,8 +17,7 @@ class GroupComm:
         self._groups = {}
 
     def join(self, group_name, udp_port=5000):
-        sock = socket.socket()
-        sock.connect((DIR_HOST, DIR_PORT))
+        sock = socket.create_connection((DIR_HOST, DIR_PORT))
 
         self._send_json(sock, {
             "type": "JOIN",

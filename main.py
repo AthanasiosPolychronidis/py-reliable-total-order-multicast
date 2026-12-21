@@ -1,4 +1,5 @@
 from src.directory_service import create_directory_service
+from src.user_node import create_user_node
 
 def main():
     while True:
@@ -12,7 +13,7 @@ def main():
 
         if choice == "1":
             print("User Node created")
-            # User logic will go here later...
+            create_user_node()
             break
         elif choice == "2":
             print("Directory Service created")
