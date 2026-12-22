@@ -18,6 +18,16 @@ def receive_loop(comm, gd):
             break
 
 
+def print_help():
+    print(
+        "Commands:\n"
+        "  insert [message]  Send a message to the group\n"
+        "  overlay           Show current group members\n"
+        "  help              Show this help\n"
+        "  depart            Leave the group"
+    )
+
+
 def create_user_node():
     comm = GroupComm()
     group_name = input("Enter your group name: ").strip()
@@ -26,13 +36,30 @@ def create_user_node():
     t = threading.Thread(target=receive_loop, args=(comm, gd), daemon=True)
     t.start()
 
-    print("Type a message and press Enter to send (or /quit to leave):")
+    print_help()
     while True:
-        text = input()
-        if text.strip() == "/quit":
+        line = input("> ")
+        command, _, argument = line.strip().partition(" ")
+        command = command.lower()
+
+        if command in ("depart", "/quit"):
             break
-        if text.strip():
-            comm.send(gd, text)
+        if command == "help":
+            print_help()
+        elif command == "overlay":
+            members = comm.overlay(gd)
+            print("Current overlay:")
+            if members:
+                for member in members:
+                    print(f"  {member['id']} - {member['ip']}:{member['udp_port']}")
+            else:
+                print("  (no members)")
+        elif command == "insert":
+            message = argument.strip() or input("Message: ").strip()
+            if message:
+                comm.send(gd, message)
+        elif line.strip():
+            comm.send(gd, line.strip())
 
     comm.leave(gd)
     print("Left group cleanly.")

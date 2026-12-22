@@ -118,6 +118,12 @@ class GroupComm:
             group_info = self._groups[gd]
         return group_info["queue"].get(timeout=timeout)
 
+    def overlay(self, gd):
+        with self._lock:
+            group_info = self._groups[gd]
+        with group_info["members_lock"]:
+            return [dict(member) for member in group_info["members"]]
+
     def leave(self, gd):
         with self._lock:
             group_info = self._groups.pop(gd)
