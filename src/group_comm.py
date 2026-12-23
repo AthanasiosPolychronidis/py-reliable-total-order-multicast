@@ -145,6 +145,7 @@ class GroupComm:
         return group_info["node_id"] == smallest
 
     def _send_mcast(self, group_info, packet):
+        packet = {**packet, "group": group_info["name"]}
         raw = json.dumps(packet).encode("utf-8")
         group_info["udp_sock"].sendto(raw, group_info["mcast_addr"])
 
@@ -206,6 +207,9 @@ class GroupComm:
             try:
                 raw, _ = group_info["udp_sock"].recvfrom(65535)
                 msg = json.loads(raw.decode("utf-8"))
+                if msg.get("group") != group_info["name"]:
+                    continue
+
                 msg_type = msg.get("type")
 
                 if msg_type == "DATA":

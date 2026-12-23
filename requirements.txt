@@ -1,2 +1,1 @@
-#you must run:
-#pip install python-dotenv
+python-dotenv
